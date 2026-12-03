@@ -1,4 +1,5 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Workspace = game:GetService("Workspace")
 local Events = ReplicatedStorage:WaitForChild("Events")
 
 local witches = {
@@ -107,7 +108,14 @@ local specialRemotes = {
 	["Freyja"] = function() return Events.Valkyries["Portal-Creation"] end,
 }
 
-return function(currentChar)
+local lastCharacter = nil
+local cachedRemote = nil
+local hasInitialized = false
+
+local function resolveRemote(currentChar)
+	if not currentChar then
+		return nil
+	end
 	if specialRemotes[currentChar] then
 		return specialRemotes[currentChar]()
 	end
@@ -133,4 +141,29 @@ return function(currentChar)
 		return Events.Demons.Shimmering
 	end
 	return nil
+end
+
+local function refreshRemote()
+	if lastCharacter then
+		cachedRemote = resolveRemote(lastCharacter)
+	end
+	return cachedRemote
+end
+
+Workspace.DescendantAdded:Connect(function()
+	refreshRemote()
+end)
+
+Workspace.Changed:Connect(function()
+	refreshRemote()
+end)
+
+return function(currentChar)
+	lastCharacter = currentChar
+	if not hasInitialized then
+		hasInitialized = true
+		return refreshRemote()
+	end
+	cachedRemote = resolveRemote(currentChar)
+	return cachedRemote
 end
