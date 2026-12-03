@@ -1,0 +1,136 @@
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Events = ReplicatedStorage:WaitForChild("Events")
+
+local witches = {
+	["Prue"] = true,
+	["Piper"] = true,
+	["Phoebe"] = true,
+	["Melinda"] = true,
+	["Neena"] = true,
+	["Billie"] = true,
+	["Christy"] = true,
+	["Aviva"] = true,
+	["Tuatha"] = true,
+	["Dark Priestesses"] = true,
+	["Evil Witch"] = true,
+	["Evil Enchantress"] = true,
+	["P Russell"] = true,
+	["P Baxter"] = true,
+	["P Bowen"] = true,
+	["Tyler"] = true,
+	["Zachary"] = true,
+	["Vivian"] = true,
+	["Kareem"] = true,
+}
+
+local warlocks = {
+	["Jeremy"] = true,
+	["Rex"] = true,
+	["Hannah"] = true,
+}
+
+local demons = {
+	["Cole"] = true,
+	["Zankou"] = true,
+	["Barbas"] = true,
+	["Shax"] = true,
+	["The Crone"] = true,
+	["Seer"] = true,
+	["Source"] = true,
+	["Spider Demon"] = true,
+	["Shocker Demon"] = true,
+	["Raptor Demon"] = true,
+	["Baliel"] = true,
+	["Candor"] = true,
+	["Asmodeus"] = true,
+	["Vampire Queen"] = true,
+	["Sea Hag"] = true,
+	["Abraxas"] = true,
+	["Wendigo"] = true,
+	["Kyra"] = true,
+	["Soul Collector"] = true,
+	["Harpy"] = true,
+	["Katya"] = true,
+	["Julie"] = true,
+}
+
+local whitelighters = {
+	["Paige"] = true,
+	["Leo"] = true,
+	["Wyatt"] = true,
+	["Chris"] = true,
+	["Natalie"] = true,
+}
+
+local darklighters = {
+	["Rennek"] = true,
+	["Alec"] = true,
+	["Damien"] = true,
+}
+
+local elders = {
+	["Gideon"] = true,
+}
+
+local spirits = {
+	["Penny"] = true,
+	["Patty"] = true,
+}
+
+local phoenix = {
+	["Bianca"] = true,
+	["Lynn"] = true,
+}
+
+local specialRemotes = {
+	["Prue"] = function() return Events.Demons.Blinking end,
+	["Piper"] = function() return Events.Demons.Blinking end,
+	["Phoebe"] = function() return Events.Demons.Blinking end,
+	["Evil Enchantress"] = function() return Events.EvilEnchantress.PortalCreation end,
+	["Tuatha"] = function() return Events.Tuatha["Dust-Teleportation"] end,
+	["Dark Priestesses"] = function() return Events.Demons.Shimmering end,
+	["Evil Witch"] = function() return Events.Demons.Smoking end,
+	["Aviva"] = function() return Events.Demons.Flaming end,
+	["Tyler"] = function() return Events.Tyler["Portal-Creation"] end,
+	["Coop"] = function() return Events.Coop.Beaming end,
+	["Raptor Demon"] = function() return Events.Demons.Shredding end,
+	["Katya"] = function() return Events.Demons.Shredding end,
+	["Baliel"] = function() return Events.Demons.Shimmering end,
+	["Candor"] = function() return Events.Demons.Shimmering end,
+	["Asmodeus"] = function() return Events.Demons.Shimmering end,
+	["Cole"] = function() return Events.Demons.Shimmering end,
+	["Barbas"] = function() return Events.Demons.Smoking end,
+	["Harpy"] = function() return Events.Demons.Smoking end,
+	["Seer"] = function() return Events.Seer.Glistening end,
+	["Kara"] = function() return Events.Valkyries["Portal-Creation"] end,
+	["Mist"] = function() return Events.Valkyries["Portal-Creation"] end,
+	["Freyja"] = function() return Events.Valkyries["Portal-Creation"] end,
+}
+
+return function(currentChar)
+	if specialRemotes[currentChar] then
+		return specialRemotes[currentChar]()
+	end
+	if witches[currentChar] then
+		return Events.WhiteLighter.Orbing
+	end
+	if warlocks[currentChar] then
+		return Events.Demons.Blinking
+	end
+	if demons[currentChar] then
+		return Events.Demons.Flaming
+	end
+	if whitelighters[currentChar] then
+		return Events.WhiteLighter.Orbing
+	end
+	if darklighters[currentChar] then
+		return Events.DarkLighter["Black-Orbing"]
+	end
+	if elders[currentChar] then
+		return Events.WhiteLighter.Orbing
+	end
+	if phoenix[currentChar] then
+		return Events.Demons.Shimmering
+	end
+	return nil
+end
