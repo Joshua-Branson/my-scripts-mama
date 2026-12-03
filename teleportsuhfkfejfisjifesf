@@ -1,3 +1,7 @@
+if not game:isLoaded() then
+	game.isLoaded:wait()
+end
+print("Started loading teleportation system")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 local Events = ReplicatedStorage:WaitForChild("Events")
@@ -157,7 +161,7 @@ end)
 Workspace.Changed:Connect(function()
 	refreshRemote()
 end)
-
+print("Finished loading")
 return function(currentChar)
 	lastCharacter = currentChar
 	if not hasInitialized then
