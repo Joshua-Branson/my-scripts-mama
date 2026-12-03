@@ -1,0 +1,50 @@
+local Players = game:GetService("Players")
+local localPlayer = Players.LocalPlayer
+
+local function resolveGrandParentName(desc)
+	if desc.Name == localPlayer.Name then
+		local parent = desc.Parent
+		local grandParent = parent and parent.Parent
+		if grandParent then
+			return grandParent.Name
+		end
+	end
+	return nil
+end
+
+local function scanWorkspace()
+	for _, desc in ipairs(workspace:GetDescendants()) do
+		local found = resolveGrandParentName(desc)
+		if found then
+			return found
+		end
+	end
+	return nil
+end
+
+local current = scanWorkspace()
+
+workspace.DescendantAdded:Connect(function(desc)
+	local found = resolveGrandParentName(desc)
+	if found then
+		current = found
+	end
+end)
+
+workspace.DescendantRemoving:Connect(function(desc)
+	if desc.Name == localPlayer.Name then
+		current = scanWorkspace()
+	end
+end)
+
+workspace.ChildAdded:Connect(function()
+	current = scanWorkspace()
+end)
+
+workspace.ChildRemoved:Connect(function()
+	current = scanWorkspace()
+end)
+
+return function()
+	return current
+end
